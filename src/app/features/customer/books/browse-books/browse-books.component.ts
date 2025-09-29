@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './browse-books.component.html',
-  styleUrls: ['./browse-books.component.scss']
+  styleUrls: ['./browse-books.component.css']
 })
 export class BrowseBooksComponent implements OnInit {
   books: Book[] = [];

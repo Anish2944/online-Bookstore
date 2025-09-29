@@ -1,0 +1,153 @@
+/* register.component.css */
+.register-container { 
+  min-height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 2rem 1rem; 
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating background particles */
+.register-container::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.5;
+  z-index: -1;
+  animation: floatParticle1 8s ease-in-out infinite;
+}
+
+.register-container::after {
+  content: "";
+  position: absolute;
+  top: 65%;
+  right: 15%;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.6;
+  z-index: -1;
+  animation: floatParticle2 6s ease-in-out infinite reverse;
+}
+
+@keyframes floatParticle1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  25% { transform: translate(30px, -20px) scale(1.4); opacity: 0.7; }
+  50% { transform: translate(50px, 15px) scale(0.9); opacity: 0.3; }
+  75% { transform: translate(20px, 40px) scale(1.2); opacity: 0.6; }
+}
+
+@keyframes floatParticle2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  33% { transform: translate(-35px, -20px) scale(1.5); opacity: 0.4; }
+  66% { transform: translate(-20px, 35px) scale(0.8); opacity: 0.8; }
+}
+
+.register-form { 
+  width: 100%; 
+  max-width: 460px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1rem; 
+  padding: 1.25rem; 
+  border-radius: 14px; 
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--card); 
+  border: 1px solid var(--border); 
+  box-shadow: var(--shadow);
+  animation: slideInUp 0.8s ease-out;
+  position: relative;
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.register-container h1 { 
+  margin: 0 0 .5rem; 
+  font-size: 1.75rem; 
+  background: linear-gradient(90deg, var(--primary), var(--accent)); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+  color: transparent; 
+  text-align: center; 
+  animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.15); }
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"],
+.register-form select {
+  background: #fff; 
+  color: #111; 
+  border: 1px solid #e5e7eb; 
+  border-radius: 10px; 
+  padding: 0.75rem 0.85rem;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.register-form input[type="text"] { animation-delay: 0.1s; }
+.register-form input[type="email"] { animation-delay: 0.2s; }
+.register-form input[type="password"] { animation-delay: 0.3s; }
+.register-form select { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.register-form input::placeholder { color: #6b7280; }
+.register-form select { appearance: none; }
+.register-form input:focus, .register-form select:focus { 
+  outline: none; 
+  border-color: var(--primary); 
+  box-shadow: 0 0 0 3px rgba(164,80,139,0.2); 
+  transform: translateY(-1px);
+}
+
+.register-form button[type="submit"] { 
+  background: linear-gradient(135deg, var(--primary), var(--primary-2)); 
+  color: #fff; 
+  border: none; 
+  border-radius: 10px; 
+  padding: 0.7rem 1rem; 
+  font-weight: 700; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+.register-form button[type="submit"]:hover { 
+  filter: brightness(1.05); 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(164,80,139,0.3);
+}
+
+.register-links { 
+  text-align: center; 
+  color: var(--muted); 
+  margin-top: .5rem; 
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+.register-links a { 
+  color: var(--accent); 
+  text-decoration: none; 
+  transition: all 0.3s ease;
+}
+.register-links a:hover { 
+  text-decoration: underline; 
+  filter: brightness(1.2);
+}

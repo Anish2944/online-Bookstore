@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './authors-list.component.html',
-  styleUrls: ['./authors-list.component.scss']
+  styleUrls: ['./authors-list.component.css']
 })
 export class AuthorsListComponent implements OnInit {
   authors: Author[] = [];

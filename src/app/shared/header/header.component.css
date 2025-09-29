@@ -1,0 +1,33 @@
+/* header.component.css */
+.topbar { /* styles refined in global for consistency */ }
+
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(13,13,17,0.65);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+header.topbar .profile { display: flex; align-items: center; gap: 0.75rem; }
+header.topbar .info strong { display: block; font-weight: 700; color: var(--text); }
+header.topbar .info small { color: var(--muted); }
+header.topbar .role { background: #ffffff10; border: 1px solid var(--border); padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.75rem; color: var(--muted); }
+header.topbar nav { display: flex; gap: 0.5rem; align-items: center; }
+header.topbar nav a { color: #fff; padding: 0.5rem 0.75rem; border-radius: 8px; }
+header.topbar nav a:hover { background: #ffffff10; text-decoration: none; }
+header.topbar nav button {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+header.topbar nav button:hover { filter: brightness(1.05); }

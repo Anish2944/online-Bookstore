@@ -11,7 +11,7 @@ import { LoaderService } from '../../core/loader.service';
     <div class="spinner"></div>
   </div>
   `,
-  styleUrls: ['./loader.component.scss']
+  styleUrls: ['./loader.component.css']
 })
 export class LoaderComponent {
   constructor(public loaderService: LoaderService) {}

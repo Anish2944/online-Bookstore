@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './author-form.component.html',
-  styleUrls: ['./author-form.component.scss']
+  styleUrls: ['./author-form.component.css']
 })
 export class AuthorFormComponent implements OnInit {
   id?: number;

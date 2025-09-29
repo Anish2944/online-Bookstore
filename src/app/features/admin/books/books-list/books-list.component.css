@@ -1,0 +1,13 @@
+/* books-list.component.css */
+.books-list-container { max-width: 1200px; margin: 1rem auto; padding: 0 1rem; }
+.books-list-title { font-size: 1.75rem; }
+.books-list-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
+@media (max-width: 1100px) { .books-list-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 720px) { .books-list-grid { grid-template-columns: repeat(1, minmax(0,1fr)); } }
+.book-card { border: 1px solid var(--border); border-radius: 14px; padding: 1rem; background: var(--card); box-shadow: var(--shadow); }
+.book-title { font-weight: 700; }
+.book-author { color: var(--muted); font-size: 0.9rem; }
+.book-description { color: var(--text); margin-bottom: 0.75rem; }
+.book-actions { display: flex; gap: 0.5rem; }
+.book-actions button { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border: none; border-radius: 10px; padding: 0.55rem 1rem; font-weight: 600; cursor: pointer; }
+.book-actions button:hover { filter: brightness(1.05); }

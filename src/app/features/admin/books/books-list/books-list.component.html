@@ -1,31 +1,27 @@
-<header class="header">
-    <h2>Books</h2>
-    <button (click)="create()">New Book</button>
-  </header>
-  
-  <table *ngIf="!loading">
-    <thead>
-      <tr>
-        <th>Title</th><th>Author</th><th>Category</th><th>Price</th><th>Stock</th><th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let b of books">
-        <td>
-          <img *ngIf="b.imageUrl" [src]="b.imageUrl" alt="" width="32" height="32" />
-          {{ b.title }}
-        </td>
-        <td>{{ b.author?.name }}</td>
-        <td>{{ b.category?.name }}</td>
-        <td>{{ b.price | currency }}</td>
-        <td>{{ b.stock }}</td>
-        <td>
-          <button (click)="edit(b)">Edit</button>
-          <button (click)="remove(b)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  
-  <p *ngIf="loading">Loading...</p>
+
+<div class="books-list-container">
+  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin-bottom: 2rem;">
+    <h2 class="books-list-title">Books</h2>
+    <button (click)="create()" style="background: #fff; color: #a4508b; border: none; border-radius: 6px; padding: 0.7rem 1.5rem; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s, color 0.2s;">New Book</button>
+  </div>
+
+  <div *ngIf="!loading" class="books-list-grid">
+    <div class="book-card" *ngFor="let b of books">
+      <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+        <img *ngIf="b.imageUrl" [src]="b.imageUrl" alt="" width="48" height="48" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);" />
+        <div>
+          <div class="book-title">{{ b.title }}</div>
+          <div class="book-author">{{ b.author?.name }}</div>
+        </div>
+      </div>
+      <div class="book-description">Category: {{ b.category?.name }}<br>Price: {{ b.price | currency }}<br>Stock: {{ b.stock }}</div>
+      <div class="book-actions">
+        <button (click)="edit(b)">Edit</button>
+        <button (click)="remove(b)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="loading" style="color: #fff; font-size: 1.2rem;">Loading...</p>
+</div>
   

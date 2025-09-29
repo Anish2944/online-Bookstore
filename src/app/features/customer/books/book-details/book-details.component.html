@@ -1,17 +1,18 @@
 <ng-container *ngIf="book">
-    <div class="wrap">
-      <img *ngIf="book.imageUrl" [src]="book.imageUrl" alt="{{ book.title }}" />
-      <div>
-        <h2>{{ book.title }}</h2>
-        <p class="meta">{{ book.author?.name }} • {{ book.category?.name }}</p>
-        <p>{{ book.description }}</p>
-        <strong>{{ book.price | currency }}</strong>
-  
-        <div class="row">
+  <div class="book-details-container">
+    <div class="book-details-box">
+      <img *ngIf="book.imageUrl" [src]="book.imageUrl" alt="{{ book.title }}" class="book-details-image" />
+      <div style="flex: 1;">
+        <div class="book-details-title">{{ book.title }}</div>
+        <div class="book-details-author">{{ book.author?.name }} • {{ book.category?.name }}</div>
+        <div class="book-details-description">{{ book.description }}</div>
+        <strong class="book-details-price">{{ book.price | currency }}</strong>
+        <div class="book-details-actions">
           <label>Qty <input type="number" [(ngModel)]="qty" min="1" /></label>
           <button (click)="buy()">Buy Now</button>
         </div>
       </div>
     </div>
-  </ng-container>
+  </div>
+</ng-container>
   

@@ -1,13 +1,17 @@
-<h2>My Orders</h2>
-<div *ngFor="let o of orders" class="card">
-  <header>
-    <strong>#{{ o.id }}</strong>
-    <span>{{ o.orderDate | date:'short' }}</span>
-    <b>{{ o.totalAmount | currency }}</b>
-  </header>
-  <ul>
-    <li *ngFor="let it of o.items">
-      {{ it.bookTitle }} × {{ it.quantity }} — {{ it.unitPrice | currency }}
-    </li>
-  </ul>
+<div class="my-orders-container">
+  <h2 class="my-orders-title">My Orders</h2>
+  <div *ngFor="let o of orders" class="my-orders-table">
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+      <strong>#{{ o.id }}</strong>
+      <div style="display:flex; align-items:center; gap:.5rem;">
+        <span>{{ o.orderDate | date:'short' }}</span>
+      </div>
+      <b>{{ o.totalAmount | currency }}</b>
+    </header>
+    <ul>
+      <li *ngFor="let it of o.items">
+        {{ it.bookTitle }} × {{ it.quantity }} — {{ it.unitPrice | currency }}
+      </li>
+    </ul>
+  </div>
 </div>

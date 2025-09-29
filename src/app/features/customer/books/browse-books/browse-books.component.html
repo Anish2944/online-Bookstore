@@ -1,14 +1,15 @@
-<header class="header">
-    <h2>Browse Books</h2>
+<div class="browse-books-container">
+  <header style="background: none; box-shadow: none;">
+    <h2 class="browse-books-title">Browse Books</h2>
     <input [(ngModel)]="q" placeholder="Search by title/author" />
   </header>
-  
-  <div class="grid">
-    <article class="card" *ngFor="let b of filtered" (click)="details(b)">
+  <div class="browse-books-grid">
+    <article class="browse-book-card" *ngFor="let b of filtered" (click)="details(b)">
       <img *ngIf="b.imageUrl" [src]="b.imageUrl" alt="{{ b.title }}" />
-      <h3>{{ b.title }}</h3>
-      <p class="meta">{{ b.author?.name }} • {{ b.category?.name }}</p>
-      <strong>{{ b.price | currency }}</strong>
+      <div class="browse-book-title">{{ b.title }}</div>
+      <div class="browse-book-author">{{ b.author?.name }} • {{ b.category?.name }}</div>
+      <div class="browse-book-description"><strong>{{ b.price | currency }}</strong></div>
     </article>
   </div>
+</div>
   

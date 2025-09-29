@@ -8,10 +8,12 @@
   <button (click)="logout()">Logout</button>
 </header> -->
 
-<h2>Welcome 👋 {{ user?.name }}</h2>
-<router-outlet></router-outlet>
-<p>Browse our latest books or view your recent orders.</p>
-<nav class="grid">
-  <a routerLink="/home/browse">Browse Books</a>
-  <a routerLink="/home/orders">My Orders</a>
-</nav>
+<div class="customer-home-container">
+  <h2 class="customer-home-title">Welcome 👋 {{ user?.name }}</h2>
+  <router-outlet></router-outlet>
+  <p>Browse our latest books or view your recent orders.</p>
+  <nav class="grid">
+    <a routerLink="/home/browse">Browse Books</a>
+    <a routerLink="/home/orders">My Orders</a>
+  </nav>
+</div>

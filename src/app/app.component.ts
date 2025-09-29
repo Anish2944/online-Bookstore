@@ -11,7 +11,7 @@ import { filter } from 'rxjs';
   standalone: true,
   imports: [RouterOutlet, RouterModule, CommonModule, LoaderComponent, HeaderComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
   showHeader = true;

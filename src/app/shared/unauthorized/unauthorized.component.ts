@@ -6,7 +6,7 @@ import { AuthStore } from '../../auth/auth.store';
   standalone: true,
   imports: [RouterModule],
   templateUrl: './unauthorized.component.html',
-  styleUrls: ['./unauthorized.component.scss']
+  styleUrls: ['./unauthorized.component.css']
 })
 export class UnauthorizedComponent {
   route: string = "/login"; // default route

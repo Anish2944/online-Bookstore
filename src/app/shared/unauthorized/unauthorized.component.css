@@ -1,0 +1,33 @@
+/* unauthorized.component.css */
+.unauthorized-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #a4508b 0%, #f7b42c 100%);
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.unauthorized-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.unauthorized-message {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.unauthorized-link a {
+  color: #fff;
+  background: #a4508b;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.unauthorized-link a:hover {
+  background: #f7b42c;
+  color: #a4508b;
+}
