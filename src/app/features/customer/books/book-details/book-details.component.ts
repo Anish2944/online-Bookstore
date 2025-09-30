@@ -5,6 +5,7 @@ import { OrdersService } from '../../../../services/orders.service';
 import { Book } from '../../../../core/models/book.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ToastService } from '../../../../shared/toast.service';
 @Component({
   selector: 'app-book-details',
   standalone: true,
@@ -22,7 +23,8 @@ export class BookDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private booksSvc: BooksService,
-    private ordersSvc: OrdersService
+    private ordersSvc: OrdersService,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -43,13 +45,14 @@ export class BookDetailsComponent implements OnInit {
       .subscribe({
         next: order => {
           this.buying = false;
+          this.toast.success('Order placed! Redirecting to confirmation.');
           this.router.navigate(['/home/orders/confirmation', order.id], {
             state: { order }
           });
         },
         error: () => {
           this.buying = false;
-          alert('We could not place your order this time. Please try again.');
+          this.toast.error('We could not place your order this time. Please try again.');
         }
       });
   }

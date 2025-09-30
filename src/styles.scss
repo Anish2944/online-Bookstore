@@ -187,3 +187,28 @@ th { text-align: left; color: var(--muted); background: #ffffff06; }
 .books-list-container button:hover {
   filter: brightness(1.05);
 }
+/* Toast styles */
+.mat-mdc-snack-bar-container.toast {
+  --mdc-snackbar-container-shape: 12px;
+  --mdc-snackbar-supporting-text-font: 500 0.95rem/1.4 "Inter", "Roboto", sans-serif;
+  padding: 0;
+}
+
+.mat-mdc-snack-bar-container.toast-success {
+  --mdc-snackbar-container-color: rgba(6, 214, 160, 0.95);
+  --mdc-snackbar-supporting-text-color: #04261d;
+}
+
+.mat-mdc-snack-bar-container.toast-error {
+  --mdc-snackbar-container-color: rgba(239, 71, 111, 0.95);
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.mat-mdc-snack-bar-container.toast-info {
+  --mdc-snackbar-container-color: rgba(255, 209, 102, 0.95);
+  --mdc-snackbar-supporting-text-color: #352400;
+}
+
+.mat-mdc-snack-bar-container.toast .mdc-button__label {
+  font-weight: 600;
+}
