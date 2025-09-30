@@ -13,12 +13,11 @@ export class RegisterComponent {
   name = '';
   email = '';
   password = '';
-  role = 'Customer';
 
   constructor(private auth: AuthService, private router: Router) {}
 
   register() {
-    this.auth.register({ name: this.name, email: this.email, password: this.password, role: this.role })
+    this.auth.register({ name: this.name, email: this.email, password: this.password })
       .subscribe({
         next: () => {alert('Registration successful!'); this.router.navigate(['/login']);},
         error: err => alert('Error: ' + (err?.error?.message ?? 'Unknown'))
