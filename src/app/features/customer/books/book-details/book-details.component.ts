@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BooksService } from '../../../../services/books.service';
 import { OrdersService } from '../../../../services/orders.service';
 import { Book } from '../../../../core/models/book.model';
@@ -16,9 +16,11 @@ export class BookDetailsComponent implements OnInit {
   id!: number;
   book?: Book;
   qty = 1;
+  buying = false;
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private booksSvc: BooksService,
     private ordersSvc: OrdersService
   ) {}
@@ -29,8 +31,26 @@ export class BookDetailsComponent implements OnInit {
   }
 
   buy() {
-    if (!this.book) return;
-    this.ordersSvc.create([{ bookId: this.book.id, quantity: this.qty }])
-      .subscribe(() => alert('Order placed!'));
+    if (!this.book || this.buying) {
+      return;
+    }
+
+    const quantity = Math.max(1, Number(this.qty) || 1);
+    this.qty = quantity;
+
+    this.buying = true;
+    this.ordersSvc.create([{ bookId: this.book.id, quantity }])
+      .subscribe({
+        next: order => {
+          this.buying = false;
+          this.router.navigate(['/home/orders/confirmation', order.id], {
+            state: { order }
+          });
+        },
+        error: () => {
+          this.buying = false;
+          alert('We could not place your order this time. Please try again.');
+        }
+      });
   }
 }

@@ -1,0 +1,45 @@
+<div class="page confirmation-page">
+  <div class="card confirmation-card" *ngIf="!loading && order; else stateTemplate">
+    <div class="confirmation-icon">OK</div>
+    <h2>Thank you for your purchase!</h2>
+    <p class="subtitle">Order <strong>#{{ order.id }}</strong> is confirmed.</p>
+
+    <section class="order-meta">
+      <div>
+        <span class="label">Order date</span>
+        <span>{{ order.orderDate | date: 'longDate' }} at {{ order.orderDate | date: 'shortTime' }}</span>
+      </div>
+      <div>
+        <span class="label">Total paid</span>
+        <span class="total">{{ order.totalAmount | currency }}</span>
+      </div>
+    </section>
+
+    <section class="order-items">
+      <h3>Items</h3>
+      <ul>
+        <li *ngFor="let item of order.items">
+          <div class="item-info">
+            <strong>{{ item.bookTitle || 'Book #' + item.bookId }}</strong>
+            <small>Quantity: {{ item.quantity }}</small>
+          </div>
+          <div class="item-price">{{ (item.quantity * item.unitPrice) | currency }}</div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <button class="button" type="button" (click)="viewOrders()">View my orders</button>
+      <button class="button ghost" type="button" (click)="continueBrowsing()">Continue browsing</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #stateTemplate>
+  <div class="state-card card" *ngIf="loading">Processing your order...</div>
+  <div class="state-card card error" *ngIf="!loading && error">
+    <h3>Something went wrong</h3>
+    <p>{{ error }}</p>
+    <button class="button" type="button" (click)="viewOrders()">Go to my orders</button>
+  </div>
+</ng-template>

@@ -15,46 +15,48 @@ export class AuthService {
 
   constructor(private http: HttpClient, private authStore: AuthStore, private router: Router) {}
 
-    // ✅ auto-login
-    autoLogin(): void {
-      if (isPlatformBrowser(this.platformId)) {
-        const token = localStorage.getItem('token');
-        if (token) {
-          this.http.get<ApiResponse<AuthResponse>>(`${this.apiUrl}/me`)
-            .pipe(
-              tap(res => {
-                if (res.success && res.data) {
-                  this.authStore.setUser(res.data);
-                  if (this.router.url === '/' || this.router.url === '/login') {
-                    if (res.data.role === 'Admin') {
-                      this.router.navigate(['/admin']);
-                    } else {
-                      this.router.navigate(['/home']);
-                    }
+  // Auto-login
+  autoLogin(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        this.http.get<ApiResponse<AuthResponse>>(`${this.apiUrl}/me`)
+          .pipe(
+            tap(res => {
+              if (res.success && res.data) {
+                const normalized = this.normalizeUser(res.data);
+                this.authStore.setUser(normalized);
+                console.log('Auto-login role:', normalized.role);
+                if (this.router.url === '/' || this.router.url === '/login') {
+                  if (normalized.role?.toLowerCase() === 'admin') {
+                    this.router.navigate(['/admin']);
+                  } else {
+                    this.router.navigate(['/home']);
                   }
-                
-                } else {
-                  this.logout();
                 }
-              }),
-              catchError(() => {
+              } else {
                 this.logout();
-                return of(null);
-              })
-            )
-            .subscribe();
-        }
+              }
+            }),
+            catchError(() => {
+              this.logout();
+              return of(null);
+            })
+          )
+          .subscribe();
       }
     }
+  }
 
   register(data: { name: string; email: string; password: string; role: string }): Observable<ApiResponse<AuthResponse>> {
     return this.http.post<ApiResponse<AuthResponse>>(`${this.apiUrl}/register`, data).pipe(
       tap(res => {
         if (res.success && res.data) {
           localStorage.setItem('token', res.data.token);
-          this.authStore.setUser(res.data);
-
-          if (res.data.role === 'Admin') {
+          const normalized = this.normalizeUser(res.data);
+          this.authStore.setUser(normalized);
+          console.log('res.data.role:', normalized.role);
+          if (normalized.role?.toLowerCase() === 'admin') {
             this.router.navigate(['/admin']);
           } else {
             this.router.navigate(['/home']);
@@ -69,9 +71,10 @@ export class AuthService {
       tap(res => {
         if (res.success && res.data) {
           localStorage.setItem('token', res.data.token);
-          this.authStore.setUser(res.data);
-          console.log('res.data.role:', res.data.role);
-          if (res.data.role === 'Admin') {
+          const normalized = this.normalizeUser(res.data);
+          this.authStore.setUser(normalized);
+          console.log('res.data.role:', normalized.role);
+          if (normalized.role?.toLowerCase() === 'admin') {
             this.router.navigate(['/admin']);
           } else {
             this.router.navigate(['/home']);
@@ -80,7 +83,6 @@ export class AuthService {
       })
     );
   }
-
 
   getMe(): Observable<ApiResponse<any>> {
     return this.http.get<ApiResponse<any>>(`${this.apiUrl}/me`);
@@ -105,5 +107,12 @@ export class AuthService {
       return !!localStorage.getItem('token');
     }
     return false;
+  }
+
+  private normalizeUser(user: AuthResponse): AuthResponse {
+    return {
+      ...user,
+      role: user.role?.trim()
+    };
   }
 }

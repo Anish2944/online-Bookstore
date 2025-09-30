@@ -1,19 +1,23 @@
-<!-- <app-header></app-header> -->
-<!-- <header class="topbar">
-  <div>
-    <strong>{{ user?.name }}</strong>
-    <small>{{ user?.email }}</small>
-    <span class="role">{{ user?.role }}</span>
-  </div>
-  <button (click)="logout()">Logout</button>
-</header> -->
-
 <div class="customer-home-container">
-  <h2 class="customer-home-title">Welcome 👋 {{ user?.name }}</h2>
-  <router-outlet></router-outlet>
-  <p>Browse our latest books or view your recent orders.</p>
-  <nav class="grid">
-    <a routerLink="/home/browse">Browse Books</a>
-    <a routerLink="/home/orders">My Orders</a>
-  </nav>
+  <section class="welcome card">
+    <h2>Welcome, {{ user?.name || 'Reader' }}</h2>
+    <p class="tagline">We saved your spot?jump back into browsing or check your latest orders.</p>
+    <div class="actions">
+      <a class="button" routerLink="/home/browse">Browse Books</a>
+      <a class="button ghost" routerLink="/home/orders">My Orders</a>
+    </div>
+  </section>
+
+  <section class="quick-info">
+    <article class="info-card">
+      <h3>Fresh arrivals</h3>
+      <p>See the newest titles across every genre, updated daily.</p>
+      <a routerLink="/home/browse">Explore new books</a>
+    </article>
+    <article class="info-card">
+      <h3>Your library</h3>
+      <p>Track purchases and pick up where you left off in a couple of taps.</p>
+      <a routerLink="/home/orders">Go to my orders</a>
+    </article>
+  </section>
 </div>

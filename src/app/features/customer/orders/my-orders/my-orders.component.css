@@ -1,27 +1,142 @@
-/* my-orders.component.css */
-.my-orders-container { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
-.my-orders-title { font-size: 1.9rem; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
-
-.my-orders-table {
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 1rem;
-  width: 100%;
-  max-width: 900px;
-  margin-bottom: 1rem;
+:host {
+  display: block;
 }
-.my-orders-table header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 0.5rem; }
-.my-orders-table header strong { color: var(--text); }
-.my-orders-table header span { color: var(--muted); }
-.my-orders-table header b { color: var(--accent); }
 
-.status-badge { font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: #ffffff10; color: var(--text); }
-.status-badge.completed, .status-badge.delivered { background: rgba(6,214,160,0.15); border-color: rgba(6,214,160,0.35); color: #9ff3da; }
-.status-badge.pending, .status-badge.processing { background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.35); color: #ffe6a8; }
-.status-badge.cancelled, .status-badge.failed { background: rgba(239,71,111,0.15); border-color: rgba(239,71,111,0.35); color: #ffc2cf; }
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
 
-.my-orders-table ul { list-style: none; margin: 0; padding: 0.25rem 0 0; }
-.my-orders-table li { padding: 0.5rem 0; border-bottom: 1px dashed var(--border); color: var(--text); }
-.my-orders-table li:last-child { border-bottom: none; }
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.orders-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-card {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.order-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.order-id {
+  font-weight: 700;
+  margin-right: 0.75rem;
+}
+
+.order-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.order-total {
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.order-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.order-items li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.item-info {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.item-info strong {
+  margin: 0;
+}
+
+.item-info small {
+  color: var(--muted);
+}
+
+.item-total {
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.empty-state h3 {
+  margin: 0;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-state .button {
+  justify-self: center;
+  padding: 0.75rem 1.5rem;
+}
+
+@media (max-width: 540px) {
+  .order-card {
+    padding: 1.25rem;
+  }
+
+  .order-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-items li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-total {
+    align-self: flex-end;
+  }
+}

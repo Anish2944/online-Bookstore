@@ -1,17 +1,37 @@
-<div class="my-orders-container">
-  <h2 class="my-orders-title">My Orders</h2>
-  <div *ngFor="let o of orders" class="my-orders-table">
-    <header style="display: flex; justify-content: space-between; align-items: center;">
-      <strong>#{{ o.id }}</strong>
-      <div style="display:flex; align-items:center; gap:.5rem;">
-        <span>{{ o.orderDate | date:'short' }}</span>
-      </div>
-      <b>{{ o.totalAmount | currency }}</b>
-    </header>
-    <ul>
-      <li *ngFor="let it of o.items">
-        {{ it.bookTitle }} × {{ it.quantity }} — {{ it.unitPrice | currency }}
-      </li>
-    </ul>
+<div class="page orders-page">
+  <section class="page-header">
+    <div>
+      <h2>My Orders</h2>
+      <p class="subtitle">Track your recent purchases and their details.</p>
+    </div>
+  </section>
+
+  <div class="orders-list" *ngIf="orders?.length; else empty">
+    <article class="card order-card" *ngFor="let o of orders">
+      <header class="order-card__header">
+        <div>
+          <span class="order-id">#{{ o.id }}</span>
+          <span class="order-date">{{ o.orderDate | date: 'medium' }}</span>
+        </div>
+        <strong class="order-total">{{ o.totalAmount | currency }}</strong>
+      </header>
+      <ul class="order-items">
+        <li *ngFor="let it of o.items">
+          <div class="item-info">
+            <strong>{{ it.bookTitle || ('Book #' + it.bookId) }}</strong>
+            <small>Qty {{ it.quantity }} x {{ it.unitPrice | currency }}</small>
+          </div>
+          <div class="item-total">{{ (it.quantity * it.unitPrice) | currency }}</div>
+        </li>
+      </ul>
+    </article>
   </div>
+
+  <ng-template #empty>
+    <div class="empty-state card">
+      <h3>No orders yet</h3>
+      <p>Browse the catalog and treat yourself to a new read.</p>
+      <a class="button" routerLink="/home/browse">Start browsing</a>
+    </div>
+  </ng-template>
 </div>

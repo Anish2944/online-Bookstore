@@ -12,10 +12,26 @@ import { AuthService } from '../../auth/auth.service';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
-  user: any;
+  constructor(private store: AuthStore, private auth: AuthService, private router: Router) {}
 
-  constructor(private store: AuthStore, private auth: AuthService, private router: Router) {
-    this.user = this.store.user;
+  get user$() {
+    return this.store.user$;
+  }
+
+  homeLink(role: string | undefined | null): string {
+    return this.isAdmin(role) ? '/admin' : '/home';
+  }
+
+  isAdmin(role: string | undefined | null): boolean {
+    return this.normalizeRole(role) === 'admin';
+  }
+
+  isCustomer(role: string | undefined | null): boolean {
+    return this.normalizeRole(role) === 'customer';
+  }
+
+  private normalizeRole(role: string | undefined | null): string {
+    return (role ?? '').trim().toLowerCase();
   }
 
   logout() {

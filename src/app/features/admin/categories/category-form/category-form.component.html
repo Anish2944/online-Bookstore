@@ -1,6 +1,20 @@
-<h2>{{ id ? 'Edit Category' : 'New Category' }}</h2>
-<form (ngSubmit)="save()">
-  <label>Name <input [(ngModel)]="name" name="name" required /></label>
-  <button type="submit">Save</button>
-  <a routerLink="/admin/categories">Cancel</a>
-</form>
+<div class="page form-page">
+  <form class="card form-card" (ngSubmit)="save()">
+    <header class="form-header">
+      <div>
+        <h2>{{ id ? 'Edit Category' : 'New Category' }}</h2>
+        <p class="subtitle">Give the category a descriptive name shoppers will recognize.</p>
+      </div>
+    </header>
+
+    <label class="form-field">
+      <span>Category name</span>
+      <input [(ngModel)]="name" name="name" required placeholder="e.g. Science Fiction" />
+    </label>
+
+    <footer class="form-actions">
+      <button class="button ghost" type="button" routerLink="/admin/categories">Cancel</button>
+      <button class="button" type="submit">Save</button>
+    </footer>
+  </form>
+</div>

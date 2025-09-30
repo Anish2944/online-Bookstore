@@ -7,8 +7,13 @@ export class CustomerGuard implements CanActivate {
   constructor(private authStore: AuthStore, private router: Router) {}
 
   canActivate(): boolean {
-    if (this.authStore.user?.role === 'Customer') {
+    const role = this.authStore.user?.role?.trim().toLowerCase();
+    if (role === 'customer') {
       return true;
+    }
+    if (role === 'admin') {
+      this.router.navigate(['/admin']);
+      return false;
     }
     this.router.navigate(['/unauthorized']);
     return false;

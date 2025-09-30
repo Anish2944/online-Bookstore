@@ -17,7 +17,7 @@ export class RegisterComponent {
   constructor(private auth: AuthService, private router: Router) {}
 
   register() {
-    this.auth.register({ name: this.name, email: this.email, password: this.password })
+    this.auth.register({ name: this.name, email: this.email, password: this.password, role: 'Customer' })
       .subscribe({
         next: () => {alert('Registration successful!'); this.router.navigate(['/login']);},
         error: err => alert('Error: ' + (err?.error?.message ?? 'Unknown'))

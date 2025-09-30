@@ -1,164 +1,152 @@
-/* login.component.css */
-.login-title { 
-  margin: 0.5rem 0 0.15rem; 
-  text-align: center; 
-  font-size: 1.4rem; 
-  background: linear-gradient(90deg, var(--primary), var(--accent)); 
-  -webkit-background-clip: text; 
-  background-clip: text; 
-  color: transparent; 
-  animation: titleGlow 4s ease-in-out infinite alternate; 
+:host {
+  display: block;
 }
 
-.login-container {
-  min-height: calc(100vh - 56px); /* account for sticky header height */
+.auth-shell {
+  min-height: calc(100vh - 56px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.5rem;
+  padding: 2rem 1rem;
   position: relative;
   overflow: hidden;
 }
 
-/* floating background particles */
-.login-container::before {
+.auth-shell::before,
+.auth-shell::after {
   content: "";
   position: absolute;
-  top: 15%;
-  left: 8%;
-  width: 6px;
-  height: 6px;
-  background: var(--primary);
-  border-radius: 50%;
-  opacity: 0.5;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.35;
   z-index: -1;
-  animation: floatParticle1 7s ease-in-out infinite;
 }
 
-.login-container::after {
-  content: "";
-  position: absolute;
-  top: 70%;
-  right: 12%;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  opacity: 0.6;
-  z-index: -1;
-  animation: floatParticle2 9s ease-in-out infinite reverse;
+.auth-shell::before {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle at center, rgba(164, 80, 139, 0.45), transparent 70%);
+  top: 10%;
+  left: 6%;
 }
 
-@keyframes floatParticle1 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  25% { transform: translate(25px, -15px) scale(1.3); opacity: 0.7; }
-  50% { transform: translate(45px, 20px) scale(0.8); opacity: 0.3; }
-  75% { transform: translate(15px, 35px) scale(1.1); opacity: 0.6; }
+.auth-shell::after {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle at center, rgba(95, 10, 135, 0.45), transparent 70%);
+  bottom: 8%;
+  right: 4%;
 }
 
-@keyframes floatParticle2 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  33% { transform: translate(-30px, -25px) scale(1.4); opacity: 0.4; }
-  66% { transform: translate(-15px, 30px) scale(0.9); opacity: 0.8; }
-}
-
-.login-form {
+.auth-card {
   width: 100%;
-  max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.6rem;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--card);
+  max-width: 420px;
+  padding: 2.25rem 2rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  animation: slideInUp 0.8s ease-out;
+  display: grid;
+  gap: 1.5rem;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.input-wrapper {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: none;
 }
 
-.login-container h1 { 
-  margin: 0 0 .15rem; 
-  font-size: 1.4rem; 
-  background: linear-gradient(90deg, var(--primary), var(--accent)); 
-  -webkit-background-clip: text; 
-  background-clip: text; 
-  color: transparent; 
-  text-align: center; 
-  animation: titleGlow 4s ease-in-out infinite alternate;
+.input-wrapper input {
+  width: 100%;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem 0.65rem 2.4rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
-@keyframes titleGlow {
-  0% { filter: brightness(1); }
-  100% { filter: brightness(1.15); }
+.input-wrapper input::placeholder {
+  color: #8f8fa1;
 }
 
-.login-form input[type="email"],
-.login-form input[type="password"] {
-  background: #fff;
-  color: #111;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 0.45rem 0.6rem;
-  transition: all 0.2s ease;
-  animation: fadeInUp 0.5s ease-out both;
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(164, 80, 139, 0.2);
+  transform: translateY(-1px);
 }
 
-.login-form input[type="email"] { animation-delay: 0.05s; }
-.login-form input[type="password"] { animation-delay: 0.1s; }
+.button.full {
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.auth-switch {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 600;
+}
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.login-form input::placeholder { color: #6b7280; }
-.login-form input:focus { 
-  outline: none; 
-  border-color: var(--primary); 
-  box-shadow: 0 0 0 2px rgba(164,80,139,0.18); 
-  transform: translateY(-1px);
-}
-
-.login-form button[type="submit"] {
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  color: #fff; 
-  border: none; 
-  border-radius: 10px; 
-  padding: 0.45rem 0.65rem; 
-  font-weight: 700; 
-  cursor: pointer;
-  transition: all 0.2s ease;
-  animation: fadeInUp 0.5s ease-out 0.15s both;
-}
-.login-form button[type="submit"]:hover { 
-  filter: brightness(1.05); 
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(164,80,139,0.28);
-}
-
-.login-links { 
-  text-align: center; 
-  color: var(--muted); 
-  margin-top: 0.15rem; 
-  animation: fadeInUp 0.5s ease-out 0.2s both;
-}
-.login-links p {
-  margin: 0;
-}
-.login-links a { 
-  color: var(--accent); 
-  text-decoration: none; 
-  transition: all 0.2s ease;
-}
-.login-links a:hover { 
-  text-decoration: underline; 
-  filter: brightness(1.1);
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 1.9rem 1.5rem;
+  }
 }

@@ -1,27 +1,53 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
 import { AuthResponse } from '../core/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStore {
-  // BehaviorSubject keeps the latest value and emits it to new subscribers
+  private platformId = inject(PLATFORM_ID);
+  private readonly storageKey = 'currentUser';
   private userSubject = new BehaviorSubject<AuthResponse | null>(null);
-  
-  // Observable for components to subscribe to
+
+  constructor() {
+    this.loadFromStorage();
+  }
+
   user$ = this.userSubject.asObservable();
 
-  // Current snapshot (like useState’s value)
   get user(): AuthResponse | null {
     return this.userSubject.value;
   }
 
-  // Update user state
   setUser(user: AuthResponse) {
     this.userSubject.next(user);
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(this.storageKey, JSON.stringify(user));
+    }
   }
 
-  // Clear user state (e.g., on logout)
   clearUser() {
     this.userSubject.next(null);
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem(this.storageKey);
+    }
+  }
+
+  loadFromStorage(): AuthResponse | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      return null;
+    }
+    const stored = localStorage.getItem(this.storageKey);
+    if (!stored) {
+      return null;
+    }
+    try {
+      const parsed = JSON.parse(stored) as AuthResponse;
+      this.userSubject.next(parsed);
+      return parsed;
+    } catch {
+      localStorage.removeItem(this.storageKey);
+      return null;
+    }
   }
 }

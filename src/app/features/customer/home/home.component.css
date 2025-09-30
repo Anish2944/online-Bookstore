@@ -1,142 +1,82 @@
-/* home.component.css */
 .customer-home-container {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  position: relative;
-  z-index: 0;
-  overflow: hidden;
-}
-
-/* floating particle animation */
-.customer-home-container::before {
-  content: "";
-  position: absolute;
-  top: 20%;
-  left: 10%;
-  width: 8px;
-  height: 8px;
-  background: var(--primary);
-  border-radius: 50%;
-  opacity: 0.6;
-  z-index: -1;
-  animation: floatParticle1 8s ease-in-out infinite;
-}
-
-.customer-home-container::after {
-  content: "";
-  position: absolute;
-  top: 60%;
-  right: 15%;
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  opacity: 0.7;
-  z-index: -1;
-  animation: floatParticle2 6s ease-in-out infinite reverse;
-}
-
-/* Additional floating elements using pseudo-elements on nav links */
-.customer-home-container nav a::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  background: var(--primary);
-  border-radius: 50%;
-  opacity: 0.4;
-  animation: floatUp 4s ease-in-out infinite;
-}
-
-.customer-home-container nav a:nth-child(2)::before {
-  background: var(--accent);
-  animation-delay: 2s;
-  animation-duration: 5s;
-}
-
-@keyframes floatParticle1 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  25% { transform: translate(30px, -20px) scale(1.2); opacity: 0.8; }
-  50% { transform: translate(60px, 10px) scale(0.8); opacity: 0.4; }
-  75% { transform: translate(20px, 30px) scale(1.1); opacity: 0.7; }
-}
-
-@keyframes floatParticle2 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
-  33% { transform: translate(-40px, -30px) scale(1.3); opacity: 0.5; }
-  66% { transform: translate(-20px, 40px) scale(0.9); opacity: 0.8; }
-}
-
-@keyframes floatUp {
-  0% { transform: translateY(0) scale(0); opacity: 0; }
-  50% { transform: translateY(-30px) scale(1); opacity: 0.6; }
-  100% { transform: translateY(-60px) scale(0); opacity: 0; }
-}
-
-.customer-home-title {
-  font-size: 2rem;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: .75rem;
-  animation: titleGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes titleGlow {
-  0% { filter: brightness(1); }
-  100% { filter: brightness(1.1); }
-}
-
-.customer-home-container p { 
-  color: var(--muted); 
-  margin-bottom: 1rem; 
-  animation: fadeInUp 1s ease-out 0.5s both;
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.customer-home-container nav.grid {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem 3rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 2rem;
+}
+
+.welcome {
+  padding: 2.25rem;
+  display: grid;
+  gap: 1.25rem;
+  background: linear-gradient(120deg, rgba(95, 10, 135, 0.25), rgba(164, 80, 139, 0.18));
+  border: 1px solid rgba(164, 80, 139, 0.28);
+}
+
+.welcome h2 {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.actions .button {
+  padding: 0.75rem 1.4rem;
+}
+
+.quick-info {
+  display: grid;
   gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-.customer-home-container nav a {
-  display: block;
-  text-align: center;
-  padding: 1rem;
-  border-radius: 12px;
+.info-card {
+  background: rgba(29, 29, 36, 0.78);
   border: 1px solid var(--border);
-  background: #ffffff05;
-  color: var(--text);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.info-card a {
+  color: var(--accent);
   font-weight: 600;
-  transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
-  position: relative;
-  animation: slideInUp 0.8s ease-out both;
+  text-decoration: none;
 }
 
-.customer-home-container nav a:nth-child(1) { animation-delay: 0.2s; }
-.customer-home-container nav a:nth-child(2) { animation-delay: 0.4s; }
-
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.info-card a:hover {
+  text-decoration: underline;
 }
 
-.customer-home-container nav a:hover { 
-  background: #ffffff10; 
-  text-decoration: none; 
-  transform: translateY(-2px) scale(1.02); 
-  box-shadow: 0 10px 28px rgba(0,0,0,0.35); 
-}
+@media (max-width: 640px) {
+  .welcome {
+    padding: 1.8rem;
+  }
 
-@media (max-width: 600px) {
-  .customer-home-container nav.grid { grid-template-columns: 1fr; }
+  .welcome h2 {
+    font-size: 2.2rem;
+  }
 }

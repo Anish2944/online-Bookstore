@@ -1,12 +1,38 @@
-<header class="header">
-    <h2>Categories</h2>
-    <button (click)="create()">New Category</button>
-  </header>
-  
-  <ul>
-    <li *ngFor="let c of categories">
-      {{ c.name }}
-      <button (click)="edit(c)">Edit</button>
-    </li>
-  </ul>
-  
+<div class="page admin-page">
+  <section class="page-header">
+    <div>
+      <h2>Categories</h2>
+      <p class="subtitle">Organize your catalog by managing category names.</p>
+    </div>
+    <button class="button" type="button" (click)="create()">New Category</button>
+  </section>
+
+  <div class="card table-card" *ngIf="categories?.length; else empty">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col" class="actions-column">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories">
+          <td><strong>{{ c.name }}</strong></td>
+          <td class="actions-column">
+            <div class="action-buttons">
+              <button class="button ghost" type="button" (click)="edit(c)">Edit</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state card">
+      <h3>No categories yet</h3>
+      <p>Add your first category to start grouping books.</p>
+      <button class="button" type="button" (click)="create()">Create category</button>
+    </div>
+  </ng-template>
+</div>

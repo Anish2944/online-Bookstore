@@ -1,7 +1,25 @@
-<h2>{{ id ? 'Edit Author' : 'New Author' }}</h2>
-<form (ngSubmit)="save()">
-  <label>Name <input [(ngModel)]="name" name="name" required /></label>
-  <label>Bio <textarea [(ngModel)]="bio" name="bio"></textarea></label>
-  <button type="submit">Save</button>
-  <a routerLink="/admin/authors">Cancel</a>
-</form>
+<div class="page form-page">
+  <form class="card form-card" (ngSubmit)="save()">
+    <header class="form-header">
+      <div>
+        <h2>{{ id ? 'Edit Author' : 'New Author' }}</h2>
+        <p class="subtitle">Share a short bio to introduce the author to readers.</p>
+      </div>
+    </header>
+
+    <label class="form-field">
+      <span>Author name</span>
+      <input [(ngModel)]="name" name="name" required placeholder="e.g. Octavia Butler" />
+    </label>
+
+    <label class="form-field">
+      <span>Biography</span>
+      <textarea rows="4" [(ngModel)]="bio" name="bio" placeholder="A brief background or highlight."></textarea>
+    </label>
+
+    <footer class="form-actions">
+      <button class="button ghost" type="button" routerLink="/admin/authors">Cancel</button>
+      <button class="button" type="submit">Save</button>
+    </footer>
+  </form>
+</div>

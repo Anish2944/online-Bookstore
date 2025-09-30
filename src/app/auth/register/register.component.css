@@ -1,153 +1,154 @@
-/* register.component.css */
-.register-container { 
-  min-height: calc(100vh - 56px); /* account for sticky header height */
-  display: flex; 
-  flex-direction: column;
-  align-items: center; 
-  justify-content: center; 
-  gap: 0.4rem;
-  padding: 0.75rem 0.5rem; 
+:host {
+  display: block;
+}
+
+.auth-shell {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
   position: relative;
   overflow: hidden;
 }
 
-/* floating background particles */
-.register-container::before {
+.auth-shell::before,
+.auth-shell::after {
   content: "";
   position: absolute;
-  top: 20%;
-  left: 10%;
-  width: 7px;
-  height: 7px;
-  background: var(--primary);
-  border-radius: 50%;
-  opacity: 0.5;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.35;
   z-index: -1;
-  animation: floatParticle1 8s ease-in-out infinite;
 }
 
-.register-container::after {
-  content: "";
-  position: absolute;
-  top: 65%;
-  right: 15%;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
-  opacity: 0.6;
-  z-index: -1;
-  animation: floatParticle2 6s ease-in-out infinite reverse;
+.auth-shell::before {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle at center, rgba(164, 80, 139, 0.45), transparent 70%);
+  top: 12%;
+  left: 8%;
 }
 
-@keyframes floatParticle1 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  25% { transform: translate(30px, -20px) scale(1.4); opacity: 0.7; }
-  50% { transform: translate(50px, 15px) scale(0.9); opacity: 0.3; }
-  75% { transform: translate(20px, 40px) scale(1.2); opacity: 0.6; }
+.auth-shell::after {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle at center, rgba(255, 209, 102, 0.35), transparent 70%);
+  bottom: 6%;
+  right: 6%;
 }
 
-@keyframes floatParticle2 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-  33% { transform: translate(-35px, -20px) scale(1.5); opacity: 0.4; }
-  66% { transform: translate(-20px, 35px) scale(0.8); opacity: 0.8; }
-}
-
-.register-form { 
-  width: 100%; 
-  max-width: 460px; 
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.5rem; 
-  padding: 0.9rem; 
-  border-radius: 14px; 
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--card); 
-  border: 1px solid var(--border); 
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem 2.1rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--card);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  animation: slideInUp 0.8s ease-out;
+  display: grid;
+  gap: 1.6rem;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.auth-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.input-wrapper {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
 }
 
-.register-container h1 { 
-  margin: 0 0 .2rem; 
-  font-size: 1.4rem; 
-  background: linear-gradient(90deg, var(--primary), var(--accent)); 
-  -webkit-background-clip: text; 
-  background-clip: text; 
-  color: transparent; 
-  text-align: center; 
-  animation: titleGlow 4s ease-in-out infinite alternate;
+.input-wrapper input {
+  width: 100%;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem 0.7rem 2.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
-@keyframes titleGlow {
-  0% { filter: brightness(1); }
-  100% { filter: brightness(1.15); }
+.input-wrapper input::placeholder {
+  color: #8f8fa1;
 }
 
-.register-form input[type="text"],
-.register-form input[type="email"],
-.register-form input[type="password"] {
-  background: #fff; 
-  color: #111; 
-  border: 1px solid #e5e7eb; 
-  border-radius: 10px; 
-  padding: 0.55rem 0.7rem;
-  transition: all 0.3s ease;
-  animation: fadeInUp 0.6s ease-out both;
-}
-
-.register-form input[type="text"] { animation-delay: 0.1s; }
-.register-form input[type="email"] { animation-delay: 0.2s; }
-.register-form input[type="password"] { animation-delay: 0.3s; }
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.register-form input::placeholder { color: #6b7280; }
-.register-form input:focus { 
-  outline: none; 
-  border-color: var(--primary); 
-  box-shadow: 0 0 0 3px rgba(164,80,139,0.2); 
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(164, 80, 139, 0.2);
   transform: translateY(-1px);
 }
 
-.register-form button[type="submit"] { 
-  background: linear-gradient(135deg, var(--primary), var(--primary-2)); 
-  color: #fff; 
-  border: none; 
-  border-radius: 10px; 
-  padding: 0.5rem 0.8rem; 
-  font-weight: 700; 
-  cursor: pointer;
-  transition: all 0.3s ease;
-  animation: fadeInUp 0.6s ease-out 0.5s both;
-}
-.register-form button[type="submit"]:hover { 
-  filter: brightness(1.05); 
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(164,80,139,0.3);
+.button.full {
+  width: 100%;
+  text-align: center;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
 }
 
-.register-links { 
-  text-align: center; 
-  color: var(--muted); 
-  margin-top: .2rem; 
-  animation: fadeInUp 0.6s ease-out 0.6s both;
+.auth-switch {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
 }
-.register-links p { margin: 0; }
-.register-links a { 
-  color: var(--accent); 
-  text-decoration: none; 
-  transition: all 0.3s ease;
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 600;
 }
-.register-links a:hover { 
-  text-decoration: underline; 
-  filter: brightness(1.2);
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 2rem 1.6rem;
+  }
 }

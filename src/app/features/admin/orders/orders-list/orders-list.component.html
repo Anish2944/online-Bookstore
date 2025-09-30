@@ -1,13 +1,38 @@
-<h2>All Orders</h2>
-<table>
-  <thead><tr><th>ID</th><th>Date</th><th>User</th><th>Total</th><th>Items</th></tr></thead>
-  <tbody>
-    <tr *ngFor="let o of orders">
-      <td>{{ o.id }}</td>
-      <td>{{ o.orderDate | date:'short' }}</td>
-      <td>{{ o.userId }}</td>
-      <td>{{ o.totalAmount | currency }}</td>
-      <td>{{ o.items.length }}</td>
-    </tr>
-  </tbody>
-</table>
+<div class="page admin-page">
+  <section class="page-header">
+    <div>
+      <h2>All Orders</h2>
+      <p class="subtitle">Monitor incoming purchases and fulfil them quickly.</p>
+    </div>
+  </section>
+
+  <div class="card table-card" *ngIf="orders?.length; else empty">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Order #</th>
+          <th scope="col">Date</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Total</th>
+          <th scope="col">Items</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td><span class="pill">{{ o.id }}</span></td>
+          <td>{{ o.orderDate | date:'medium' }}</td>
+          <td>{{ o.userId }}</td>
+          <td>{{ o.totalAmount | currency }}</td>
+          <td>{{ o.items.length }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state card">
+      <h3>No orders yet</h3>
+      <p>Sales will appear here as soon as customers start buying.</p>
+    </div>
+  </ng-template>
+</div>

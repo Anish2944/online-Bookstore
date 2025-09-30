@@ -1,18 +1,33 @@
-<header class="header">
-    <h2>Authors</h2>
-    <button (click)="create()">New Author</button>
-  </header>
-  
-  <ul>
-    <li *ngFor="let a of authors">
-      <div>
-        <strong>{{ a.name }}</strong>
-        <small *ngIf="a.bio"> — {{ a.bio }}</small>
-      </div>
-      <div>
-        <button (click)="edit(a)">Edit</button>
-        <button (click)="remove(a)">Delete</button>
-      </div>
-    </li>
-  </ul>
-  
+<div class="page admin-page">
+  <section class="page-header">
+    <div>
+      <h2>Authors</h2>
+      <p class="subtitle">Keep author bios up to date for shoppers.</p>
+    </div>
+    <button class="button" type="button" (click)="create()">New Author</button>
+  </section>
+
+  <div class="grid author-grid" *ngIf="authors?.length; else empty">
+    <article class="card author-card" *ngFor="let a of authors">
+      <header class="author-card__header">
+        <div>
+          <h3>{{ a.name }}</h3>
+          <p class="author-card__bio" *ngIf="a.bio">{{ a.bio }}</p>
+          <p class="author-card__bio muted" *ngIf="!a.bio">No biography provided yet.</p>
+        </div>
+      </header>
+      <footer class="action-buttons">
+        <button class="button ghost" type="button" (click)="edit(a)">Edit</button>
+        <button class="button ghost danger" type="button" (click)="remove(a)">Delete</button>
+      </footer>
+    </article>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state card">
+      <h3>No authors yet</h3>
+      <p>Add author profiles to highlight their work.</p>
+      <button class="button" type="button" (click)="create()">Create author</button>
+    </div>
+  </ng-template>
+</div>

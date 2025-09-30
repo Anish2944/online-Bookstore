@@ -1,27 +1,40 @@
+<div class="page admin-page">
+  <section class="page-header">
+    <div>
+      <h2>Books</h2>
+      <p class="subtitle">Browse, edit, or remove titles from the store.</p>
+    </div>
+    <button class="button" type="button" (click)="create()">New Book</button>
+  </section>
 
-<div class="books-list-container">
-  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin-bottom: 2rem;">
-    <h2 class="books-list-title">Books</h2>
-    <button (click)="create()" style="background: #fff; color: #a4508b; border: none; border-radius: 6px; padding: 0.7rem 1.5rem; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s, color 0.2s;">New Book</button>
-  </div>
+  <div *ngIf="loading" class="loading-state">Loading...</div>
 
-  <div *ngIf="!loading" class="books-list-grid">
-    <div class="book-card" *ngFor="let b of books">
-      <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-        <img *ngIf="b.imageUrl" [src]="b.imageUrl" alt="" width="48" height="48" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);" />
+  <div class="grid books-grid" *ngIf="!loading && books?.length; else empty">
+    <article class="card book-card" *ngFor="let b of books">
+      <div class="book-card__header">
+        <img *ngIf="b.imageUrl" [src]="b.imageUrl" [alt]="b.title" class="book-card__cover" />
         <div>
-          <div class="book-title">{{ b.title }}</div>
-          <div class="book-author">{{ b.author?.name }}</div>
+          <h3>{{ b.title }}</h3>
+          <p class="book-card__meta">{{ b.author?.name }} / {{ b.category?.name }}</p>
         </div>
       </div>
-      <div class="book-description">Category: {{ b.category?.name }}<br>Price: {{ b.price | currency }}<br>Stock: {{ b.stock }}</div>
-      <div class="book-actions">
-        <button (click)="edit(b)">Edit</button>
-        <button (click)="remove(b)">Delete</button>
-      </div>
-    </div>
+      <p class="book-card__description" *ngIf="b.description">{{ b.description }}</p>
+      <dl class="book-card__stats">
+        <div><dt>Price</dt><dd>{{ b.price | currency }}</dd></div>
+        <div><dt>Stock</dt><dd>{{ b.stock }}</dd></div>
+      </dl>
+      <footer class="action-buttons">
+        <button class="button ghost" type="button" (click)="edit(b)">Edit</button>
+        <button class="button ghost danger" type="button" (click)="remove(b)">Delete</button>
+      </footer>
+    </article>
   </div>
 
-  <p *ngIf="loading" style="color: #fff; font-size: 1.2rem;">Loading...</p>
+  <ng-template #empty>
+    <div class="empty-state card">
+      <h3>No books found</h3>
+      <p>Start building your catalog by adding a new book.</p>
+      <button class="button" type="button" (click)="create()">Create book</button>
+    </div>
+  </ng-template>
 </div>
-  

@@ -12,7 +12,7 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/customer/customer.module').then(m => m.CustomerModule),
     canActivate: [AuthGuard, RoleGuard, CustomerGuard],
-    data: { roles: ['Customer'] } // allow Admin to browse too if you like
+    data: { roles: ['Customer', 'Admin'] }
   },
 
   // Admin area

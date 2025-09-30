@@ -1,22 +1,53 @@
-<header class="topbar" *ngIf="user">
-    <div class="profile">
-      <div class="info">
-        <strong>{{ user.name }}</strong>
-        <small>{{ user.email }}</small>
-      </div>
-      <span class="role">{{ user.role }}</span>
+<header class="topbar" *ngIf="user$ | async as user">
+  <div class="profile">
+    <div class="avatar" *ngIf="user.name">{{ user.name.charAt(0) | uppercase }}</div>
+    <div class="info">
+      <strong>{{ user.name }}</strong>
+      <small>{{ user.email }}</small>
     </div>
-  
-    <nav>
-      <a *ngIf="user.role === 'Customer'" routerLink="/home">Home</a>
-      <a *ngIf="user.role === 'Customer'" routerLink="/home/orders">My Orders</a>
-  
-      <a *ngIf="user.role === 'Admin'" routerLink="/admin/books">Books</a>
-      <a *ngIf="user.role === 'Admin'" routerLink="/admin/categories">Categories</a>
-      <a *ngIf="user.role === 'Admin'" routerLink="/admin/authors">Authors</a>
-      <a *ngIf="user.role === 'Admin'" routerLink="/admin/orders">Orders</a>
-  
-      <button (click)="logout()">Logout</button>
-    </nav>
-  </header>
-  
+    <span class="role">{{ user.role }}</span>
+  </div>
+
+  <nav>
+    <a
+      [routerLink]="homeLink(user.role)"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >Home</a>
+
+    <a
+      *ngIf="isCustomer(user.role)"
+      routerLink="/home/browse"
+      routerLinkActive="active"
+    >Books</a>
+
+    <a
+      *ngIf="isCustomer(user.role)"
+      routerLink="/home/orders"
+      routerLinkActive="active"
+    >My Orders</a>
+
+    <a
+      *ngIf="isAdmin(user.role)"
+      routerLink="/admin/books"
+      routerLinkActive="active"
+    >Books</a>
+    <a
+      *ngIf="isAdmin(user.role)"
+      routerLink="/admin/categories"
+      routerLinkActive="active"
+    >Categories</a>
+    <a
+      *ngIf="isAdmin(user.role)"
+      routerLink="/admin/authors"
+      routerLinkActive="active"
+    >Authors</a>
+    <a
+      *ngIf="isAdmin(user.role)"
+      routerLink="/admin/orders"
+      routerLinkActive="active"
+    >Orders</a>
+
+    <button (click)="logout()">Logout</button>
+  </nav>
+</header>

@@ -1,18 +1,63 @@
-<div class="register-container">
-  <h1 class="register-title">Register</h1>
-  <form class="register-form" (ngSubmit)="register()">
-    <input type="text" [(ngModel)]="name" name="name" placeholder="Name" />
-    <input type="email" [(ngModel)]="email" name="email" placeholder="Email" />
-    <input type="password" [(ngModel)]="password" name="password" placeholder="Password" />
-    <!--
-    <select [(ngModel)]="role" name="role">
-      <option>Customer</option>
-      <option>Admin</option>
-    </select>
-    -->
-    <button type="submit">Register</button>
-    <div class="register-links">
-      <p>Already have an account? <a routerLink="/login">Login</a></p>
-    </div>
-  </form>
+<div class="auth-shell register-container">
+  <div class="auth-card">
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-subtitle">Join the community and start building your library.</p>
+
+    <form class="auth-form" (ngSubmit)="register()">
+      <div class="field-group">
+        <label for="register-name">Full name</label>
+        <div class="input-wrapper">
+          <span class="input-icon">NM</span>
+          <input
+            id="register-name"
+            type="text"
+            [(ngModel)]="name"
+            name="name"
+            placeholder="Jane Doe"
+            required
+            autocomplete="name"
+          />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="register-email">Email address</label>
+        <div class="input-wrapper">
+          <span class="input-icon">&#64;</span>
+          <input
+            id="register-email"
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="register-password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">PW</span>
+          <input
+            id="register-password"
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Create a password"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+      </div>
+
+      <button class="button full" type="submit">Register</button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
 </div>

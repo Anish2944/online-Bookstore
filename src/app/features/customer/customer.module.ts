@@ -8,17 +8,19 @@ import { HomeComponent } from './home/home.component';
 import { BrowseBooksComponent } from './books/browse-books/browse-books.component';
 import { BookDetailsComponent } from './books/book-details/book-details.component';
 import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
+import { OrderConfirmationComponent } from './orders/order-confirmation/order-confirmation.component';
 
 @NgModule({
   imports: [
-    CommonModule, 
-    FormsModule, 
-    RouterModule, 
+    CommonModule,
+    FormsModule,
+    RouterModule,
     CustomerRoutingModule,
     HomeComponent,
     BrowseBooksComponent,
     BookDetailsComponent,
-    MyOrdersComponent
+    MyOrdersComponent,
+    OrderConfirmationComponent
   ]
 })
 export class CustomerModule {}

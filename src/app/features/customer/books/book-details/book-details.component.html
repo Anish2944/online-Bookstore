@@ -2,17 +2,24 @@
   <div class="book-details-container">
     <div class="book-details-box">
       <img *ngIf="book.imageUrl" [src]="book.imageUrl" alt="{{ book.title }}" class="book-details-image" />
-      <div style="flex: 1;">
+      <div class="book-details-content">
         <div class="book-details-title">{{ book.title }}</div>
-        <div class="book-details-author">{{ book.author?.name }} • {{ book.category?.name }}</div>
-        <div class="book-details-description">{{ book.description }}</div>
-        <strong class="book-details-price">{{ book.price | currency }}</strong>
+        <div class="book-details-author">{{ book.author?.name }} / {{ book.category?.name }}</div>
+        <div class="book-details-description" *ngIf="book.description">{{ book.description }}</div>
+        <div class="book-details-meta">
+          <strong class="book-details-price">{{ book.price | currency }}</strong>
+          <span class="book-details-stock" *ngIf="book.stock !== undefined">In stock: {{ book.stock }}</span>
+        </div>
         <div class="book-details-actions">
-          <label>Qty <input type="number" [(ngModel)]="qty" min="1" /></label>
-          <button (click)="buy()">Buy Now</button>
+          <label>
+            <span>Qty</span>
+            <input type="number" [(ngModel)]="qty" min="1" />
+          </label>
+          <button type="button" (click)="buy()" [disabled]="buying">
+            {{ buying ? 'Processing...' : 'Buy Now' }}
+          </button>
         </div>
       </div>
     </div>
   </div>
 </ng-container>
-  

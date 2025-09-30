@@ -1,55 +1,60 @@
-/* orders-list.component.css */
-.orders-list-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #a4508b 0%, #f7b42c 100%);
+:host {
+  display: block;
+}
+
+.admin-page {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pill {
+  display: inline-flex;
   align-items: center;
-  padding: 3rem 1rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.orders-list-title {
-  color: #fff;
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  letter-spacing: 1px;
-  text-shadow: 0 2px 16px rgba(164, 80, 139, 0.3);
-}
-.orders-list-table {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 6px 24px rgba(164, 80, 139, 0.10);
-  padding: 2rem;
-  width: 100%;
-  max-width: 900px;
-  margin-bottom: 2rem;
-}
-.orders-list-table th, .orders-list-table td {
-  padding: 0.8rem 1.2rem;
-  text-align: left;
-}
-.orders-list-table th {
-  color: #a4508b;
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-.orders-list-table td {
-  color: #333;
-  font-size: 1rem;
-}
-.orders-list-actions button {
-  background: #a4508b;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1.2rem;
+  justify-content: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(164, 80, 139, 0.15);
+  color: var(--primary);
   font-weight: 600;
-  cursor: pointer;
-  margin-right: 0.5rem;
-  transition: background 0.2s;
+  font-size: 0.85rem;
 }
-.orders-list-actions button:hover {
-  background: #f7b42c;
-  color: #a4508b;
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.empty-state h3 {
+  margin: 0;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
 }

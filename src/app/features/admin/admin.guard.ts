@@ -7,8 +7,13 @@ export class AdminGuard implements CanActivate {
   constructor(private authStore: AuthStore, private router: Router) {}
 
   canActivate(): boolean {
-    if (this.authStore.user?.role === 'Admin') {
+    const role = this.authStore.user?.role?.trim().toLowerCase();
+    if (role === 'admin') {
       return true;
+    }
+    if (role === 'customer') {
+      this.router.navigate(['/home']);
+      return false;
     }
     this.router.navigate(['/unauthorized']);
     return false;
